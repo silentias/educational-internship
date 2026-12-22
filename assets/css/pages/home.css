@@ -1,0 +1,18 @@
+.home-page .site-sidebar {
+  display: none;
+}
+
+.home-page .site-main {
+  display: block;
+}
+
+.home-page .site-content {
+  width: min(100%, 1100px);
+}
+
+@media (max-width: 1000px) {
+  .home-page .site-sidebar.is-open {
+    display: block;
+  }
+}
+

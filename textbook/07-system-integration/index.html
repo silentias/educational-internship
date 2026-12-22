@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интеграция ИС — Электронный учебник</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script type="module" src="../../assets/js/app.js"></script>
+</head>
+<body data-root="../..">
+  <div class="site-shell">
+    <header class="site-header" data-site-header></header>
+    <main class="site-main">
+      <aside class="site-sidebar" data-site-sidebar></aside>
+      <article class="site-content page-content">
+        <h1>Интеграция ИС</h1>
+        <p class="lead">Интеграция позволяет отдельным системам обмениваться данными, сохраняя собственные модели и обязанности.</p>
+        <h2>Синхронный и асинхронный обмен</h2>
+        <p>Запрос к API подходит, когда ответ нужен сейчас. Очередь подходит для фоновых операций, если приемлема задержка. Для пакетной выгрузки можно использовать файл, но важно фиксировать версию формата и время формирования.</p>
+        <h2>Сопоставление полей</h2>
+        <p>Для каждого поля задают источник, целевое имя, тип и правила преобразования. Неизвестные значения проверяют явно. Если сообщения могут доставляться повторно, получатель хранит идентификатор события и не применяет одно событие дважды.</p>
+        <h2>Пример: передача заявок</h2>
+        <p>Источник хранит поля request_id и state, а получателю нужны id и status. Адаптер преобразует поля, проверяет статус по допустимому списку и передаёт запись. При ошибке запись направляется на разбор с указанием причины, а не исчезает.</p>
+        <h2>Пример</h2>
+        <pre><code>{&quot;eventId&quot;:&quot;evt-42&quot;,&quot;request_id&quot;:42,&quot;state&quot;:&quot;APPROVED&quot;}
+→ {&quot;id&quot;:42,&quot;status&quot;:&quot;approved&quot;}</code>
+        </pre>
+        <h2>Вывод</h2>
+        <p>Интеграция требует договорённостей о форматах и ошибках, а также явного поведения при повторной доставке.</p>
+        <h2>Вопрос для самопроверки</h2>
+        <p>Как связать системы при разных форматах данных и повторной доставке?</p>
+        <h2>Куда перейти дальше</h2>
+        <ul>
+        <li><a href="../../assignments/integration.html">Открыть практическую работу</a>
+        </li>
+        <li><a href="../../pages/textbook.html">Оглавление учебника</a>
+        </li>
+        <li><a href="../../pages/about.html">О дисциплине</a>
+        </li>
+        </ul>
+      </article>
+    </main>
+    <footer class="site-footer" data-site-footer></footer>
+  </div>
+</body>
+</html>

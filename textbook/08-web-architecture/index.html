@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архитектура веб-приложений — Электронный учебник</title>
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <script type="module" src="../../assets/js/app.js"></script>
+</head>
+<body data-root="../..">
+  <div class="site-shell">
+    <header class="site-header" data-site-header></header>
+    <main class="site-main">
+      <aside class="site-sidebar" data-site-sidebar></aside>
+      <article class="site-content page-content">
+        <h1>Архитектура веб-приложений</h1>
+        <p class="lead">Веб-приложение связывает интерфейс в браузере, серверную логику и хранилище с помощью сетевых протоколов.</p>
+        <h2>Клиент, сервер, база данных</h2>
+        <p>HTML описывает документ, CSS оформляет интерфейс, JavaScript управляет действиями и запросами. Node.js выполняет JavaScript на сервере, Express сопоставляет HTTP-запросы с обработчиками, а MongoDB может хранить данные в документах. Браузер обращается к серверу приложения, не напрямую к базе.</p>
+        <h2>HTTP и операции с ресурсами</h2>
+        <p>REST — архитектурный стиль. В HTTP-интерфейсе для списка заявок можно использовать GET /api/requests, для создания — POST /api/requests, для обновления — PATCH /api/requests/42, для удаления — DELETE /api/requests/42. Сервер возвращает 201 при создании, 400 при некорректном вводе и 404 при отсутствии ресурса.</p>
+        <h2>Форматы и связь в реальном времени</h2>
+        <p>JSON передаёт объекты и массивы, XML — иерархический документ с элементами и атрибутами. WebSocket поддерживает двусторонний обмен по открытому соединению, например для уведомлений о статусе; обычный каталог может обходиться HTTP-запросами.</p>
+        <h2>Пример</h2>
+        <pre><code>import express from &#x27;express&#x27;;
+const app = express();
+app.use(express.json());
+const requests = [];
+
+app.get(&#x27;/api/requests&#x27;, (_req, res) =&gt; res.json(requests));
+app.post(&#x27;/api/requests&#x27;, (req, res) =&gt; {
+  const title = req.body?.title;
+  if (typeof title !== &#x27;string&#x27; || !title.trim()) {
+    return res.status(400).json({ error: &#x27;Укажите название&#x27; });
+  }
+  const item = { id: requests.length + 1, title: title.trim() };
+  requests.push(item);
+  res.status(201).json(item);
+});
+app.listen(3000);</code>
+        </pre>
+        <p>Это учебный пример с хранением в памяти: запись пропадёт после перезапуска. Для постоянного хранения операции можно перенести в MongoDB: insertOne для записи, find для чтения, updateOne для изменения и deleteOne для удаления. Для ручной проверки отправьте GET и POST через Postman и сравните статус и тело ответа.</p>
+        <h2>Вывод</h2>
+        <p>Клиент отображает данные, сервер проверяет запрос и применяет правила, а СУБД отвечает за сохранность данных.</p>
+        <h2>Вопрос для самопроверки</h2>
+        <p>Чем различаются HTTP, REST, JSON и WebSocket и какую роль каждый играет в веб-приложении?</p>
+        <h2>Куда перейти дальше</h2>
+        <ul>
+        <li><a href="../../assignments/final-web.html">Открыть контрольную работу</a>
+        </li>
+        <li><a href="../../pages/textbook.html">Оглавление учебника</a>
+        </li>
+        </ul>
+      </article>
+    </main>
+    <footer class="site-footer" data-site-footer></footer>
+  </div>
+</body>
+</html>

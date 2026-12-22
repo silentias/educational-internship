@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контрольная работа. Проектирование веб-приложения — Электронный учебник</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body data-root="..">
+  <div class="site-shell">
+    <header class="site-header" data-site-header></header>
+    <main class="site-main">
+      <aside class="site-sidebar" data-site-sidebar></aside>
+      <article class="site-content page-content">
+        <h1>Контрольная работа. Проектирование веб-приложения</h1>
+        <p class="lead">Цель: спроектировать трёхуровневое веб-приложение и обосновать решения.</p>
+        <h2>Условие</h2>
+        <p>Спроектируйте журнал заявок на оборудование. Пользователь создаёт заявку и смотрит её статус. Ответственный просматривает заявки и меняет статус. Данные сохраняются после перезапуска приложения.</p>
+        <h2>Порядок выполнения</h2>
+        <ol>
+        <li>Нарисуйте схему «браузер → сервер приложения → хранилище». Укажите обязанности каждого уровня.</li>
+        <li>Опишите модель заявки: идентификатор, автор, название, статус и дата создания. Укажите обязательные поля, допустимые статусы и права на их изменение.</li>
+        <li>Спроектируйте HTTP-операции создания, просмотра и изменения статуса. Приведите примеры JSON, статусы успеха и ошибки.</li>
+        <li>Составьте сценарии проверки: успешное создание, запрос без названия и изменение статуса без необходимых прав.</li>
+        </ol>
+        <h2>Требования к результату</h2>
+        <ul>
+        <li>Сдайте описание со схемой, моделью данных, контрактами и сценариями.</li>
+        <li>Критерии оценки: разделение уровней, согласованность модели и API, корректная обработка ошибок и проверяемые ожидаемые результаты.</li>
+        </ul>
+        <h2>Материалы</h2>
+        <ul>
+        <li><a href="../textbook/08-web-architecture/index.html">Архитектура веб-приложений</a>
+        </li>
+        <li><a href="../pages/exam.html">Экзамен</a>
+        </li>
+        </ul>
+      </article>
+    </main>
+    <footer class="site-footer" data-site-footer></footer>
+  </div>
+</body>
+</html>

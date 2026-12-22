@@ -1,0 +1,222 @@
+.nav-link,
+.sidebar-link,
+.icon-button {
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link {
+  display: block;
+  padding: 8px 12px;
+  color: var(--color-text-muted);
+}
+
+.site-nav-list {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+
+.mobile-nav,
+[data-sidebar-toggle].icon-button {
+  display: none;
+}
+
+.page-content h1 {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.page-content h2 {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.page-content p,
+.page-content pre,
+.page-content li {
+  margin-bottom: 0.65rem;
+  overflow-wrap: anywhere;
+}
+
+.page-content .lead {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+.page-content ul,
+.page-content ol {
+  padding-inline-start: 1.5rem;
+}
+
+.page-content a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.home-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.home-links a,
+.quiz fieldset {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.quiz fieldset {
+  min-inline-size: 0;
+  margin: 0 0 1.1rem;
+}
+
+.quiz legend {
+  font-weight: 650;
+  padding-inline: 0.35rem;
+}
+
+.quiz label {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+.quiz-actions button {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.quiz-result {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.quiz-feedback:not([hidden]) {
+  margin: 0.5rem 0 0;
+}
+
+.quiz fieldset[data-state="correct"] { border-color: #258650; }
+.quiz fieldset[data-state="incorrect"] { border-color: #cc6d38; }
+.quiz fieldset[data-state="correct"] .quiz-feedback::before { content: "Верно. "; font-weight: 700; }
+.quiz fieldset[data-state="incorrect"] .quiz-feedback::before { content: "Неверно. "; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .mobile-nav { display: block; }
+  [data-sidebar-toggle].icon-button { display: inline-grid; }
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.sidebar-list {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 8px 10px;
+  color: var(--color-text-muted);
+}
+
+.sidebar-link:hover,
+.sidebar-link[aria-current="page"] {
+  background: var(--color-surface-raised);
+  color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: var(--color-surface);
+}
+
+.search {
+  position: relative;
+  width: min(320px, 32vw);
+}
+
+.search__input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  padding: 8px 12px;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-results.is-open {
+  display: block;
+}
+
+.search-result {
+  display: block;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-result:last-child {
+  border-bottom: 0;
+}
+
+.page-content:empty::before {
+  content: "";
+  display: block;
+  min-height: 55vh;
+}
+
+pre {
+  position: relative;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  padding: 20px;
+}
+
+@media (max-width: 700px) {
+  .search {
+    display: none;
+  }
+}
+

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практическая работа 2. Интеграция двух систем — Электронный учебник</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <script type="module" src="../assets/js/app.js"></script>
+</head>
+<body data-root="..">
+  <div class="site-shell">
+    <header class="site-header" data-site-header></header>
+    <main class="site-main">
+      <aside class="site-sidebar" data-site-sidebar></aside>
+      <article class="site-content page-content">
+        <h1>Практическая работа 2. Интеграция двух систем</h1>
+        <p class="lead">Цель: сопоставить форматы и обработать повторную передачу данных.</p>
+        <h2>Условие</h2>
+        <p>Система заявок передаёт записи в журнал кафедры. Источник отправляет eventId, request_id и state со значениями NEW, APPROVED или REJECTED; журнал принимает id и status со значениями new, approved или rejected.</p>
+        <h2>Порядок выполнения</h2>
+        <ol>
+        <li>Составьте таблицу сопоставления полей, типов и допустимых значений.</li>
+        <li>Опишите или реализуйте преобразование JSON с проверкой обязательных полей и допустимых статусов.</li>
+        <li>Определите, как по eventId распознать повторную доставку. Опишите действия при неизвестном статусе.</li>
+        <li>Проверьте три входа: корректное сообщение, сообщение с неизвестным статусом и повтор корректного события.</li>
+        </ol>
+        <h2>Требования к результату</h2>
+        <ul>
+        <li>Приложите таблицу полей и схему обмена.</li>
+        <li>Для трёх входов приведите преобразованный JSON либо ожидаемую ошибку.</li>
+        <li>Повтор события не должен создавать вторую запись.</li>
+        </ul>
+        <h2>Материалы</h2>
+        <ul>
+        <li><a href="../textbook/07-system-integration/index.html">Интеграция ИС</a>
+        </li>
+        <li><a href="../pages/practice.html">Практика</a>
+        </li>
+        </ul>
+      </article>
+    </main>
+    <footer class="site-footer" data-site-footer></footer>
+  </div>
+</body>
+</html>
